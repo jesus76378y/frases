@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frases para Brissa</title>
+<meta name="claude:search" content="Serie de tarjetas románticas interactivas para Brissa. Se avanza o retrocede con botones; cada tarjeta habla de algo bonito de una persona.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:95vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:20px;background:#2a1430;color:#fff0f3;font:20px/1.6 Gloock,serif;text-align:center}
+#t{width:min(90vw,340px);min-height:440px;border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;color:#2a1430}
+#t.entra{animation:e .5s ease}
+@keyframes e{from{opacity:0;transform:translateX(40px) rotate(3deg)}}
+#i{font-size:70px}
+h1{font-weight:400;font-size:1.7rem;margin:12px 0}
+button{font:18px Gloock,serif;border:0;border-radius:99px;padding:10px 22px;margin:0 5px;background:#fff0f3;color:#2a1430;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="t" aria-live="polite"><div id="i"></div><h1 id="h"></h1><p id="f"></p><small id="n"></small></div>
+<div><button id="a">Anterior</button><button id="s">Siguiente</button></div>
+<script>
+const d=[
+['💌','Brissa','Unas frases que deberías saber de ti.'],
+['🍃','Tu nombre','Brissa suena a brisa: llega suave y hace que todo se sienta mejor.'],
+['🌌','Tus ojos','Unos ojos negros como el espacio pero llenos de bellas estrellas'],
+['💬','Tus palabras','Sabes decir justo lo que hace que un mal día pese menos.'],
+['🎶','Tu voz','Podría escucharte contar cualquier cosa y no me cansaría.'],
+['✨','Tu personalidad','No hay nadie como tú, y eso es lo que más me gusta.'],
+['😊','Tu sonrisa','Cuando sonríes, todo lo demás puede esperar.'],
+['😄','Tu risa','Es mi sonido favorito, sobre todo cuando no la puedes parar.'],
+['🥰','Tus apodos','Ningún nombre me ha gustado tanto como los que tú me pones.'],
+['🤍','Tu cariño','Tienes una forma de querer que hace sentir en casa.'],
+['🌷','Tu forma de ser','Los detalles que a ti te salen solos, a mí se me quedan guardados.'],
+['❤️','Tú','De todo lo bonito que conozco, tú eres lo que más quiero.']];
+const c=['#ffd6e0','#ffe9b8','#cfe6ff','#e6d6ff','#d5f2dd'],$=i=>document.getElementById(i);let n=0;
+function ver(){const[e,h,f]=d[n];$('i').textContent=e;$('h').textContent=h;$('f').textContent=f;$('n').textContent=(n+1)+' de '+d.length;
+ const t=$('t');t.style.background=c[n%5];t.classList.remove('entra');void t.offsetWidth;t.classList.add('entra');}
+$('s').onclick=()=>{n=(n+1)%d.length;ver()};$('a').onclick=()=>{n=(n+d.length-1)%d.length;ver()};ver();
+</script>
+</body>
+</html>
